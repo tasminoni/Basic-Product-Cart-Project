@@ -1,59 +1,47 @@
-# Task
+# Angular Product Cart Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+A basic Angular application with a product store featuring a shopping cart functionality.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Header Component**: Displays the store name and cart information (item count and total price)
+- **Home Component**: Shows a grid of products with add-to-cart functionality
+- **Cart Service**: Manages cart state using Angular signals
+- **Product Management**: Displays products with images, descriptions, prices, and categories
 
-```bash
-ng serve
+## Project Structure
+
+```
+src/app/
+├── components/
+│   ├── header/
+│   │   └── header.component.ts
+│   └── home/
+│       └── home.component.ts
+├── models/
+│   └── product.model.ts
+├── services/
+│   └── cart.service.ts
+├── app.ts
+├── app.html
+└── app.scss
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Components
 
-## Code scaffolding
+### Header Component
+- Displays "Product Store" title
+- Shows cart item count and total price
+- Cart button (currently logs to console)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Home Component
+- Displays 6 sample products in a responsive grid
+- Each product shows image, name, description, category, and price
+- "Add to Cart" button for each product
+- Loading state when adding items
 
-```bash
-ng generate component component-name
-```
+### Cart Service
+- Uses Angular signals for reactive state management
+- Methods: `addToCart()`, `removeFromCart()`, `updateQuantity()`, `clearCart()`
+- Computed properties: `getCartCount()`, `getCartTotal()`
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

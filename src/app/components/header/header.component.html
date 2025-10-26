@@ -1,0 +1,14 @@
+<header class="header">
+  <div class="header-content">
+    <h1 class="logo">Product Store</h1>
+    <div class="cart-section">
+      <div class="cart-info">
+        <span class="cart-count">{{ getCartCount() }}</span>
+        <span class="cart-total">${{ getCartTotal() }}</span>
+      </div>
+      <button class="cart-button" (click)="toggleCart()">
+        🛒 Product Cart
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+<div class="home-container">
+  <h2>Our Products</h2>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of products; trackBy: trackByProductId">
+      <div class="product-image">
+        <img [src]="product.image" [alt]="product.name" />
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-details">
+          <span class="product-category">{{ product.category }}</span>
+          <span class="product-price">${{ product.price }}</span>
+        </div>
+        <button 
+          class="add-to-cart-btn" 
+          (click)="addToCart(product)"
+          [disabled]="isAddingToCart"
+        >
+          {{ isAddingToCart ? 'Adding...' : 'Add to Cart' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
